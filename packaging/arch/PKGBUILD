@@ -1,0 +1,26 @@
+# Maintainer: serainox420
+pkgname=tmux-cnc
+pkgver=0.1.0
+pkgrel=1
+pkgdesc="Command & Control interface for tmux"
+arch=('any')
+url="https://github.com/Szmelc-INC/Tmux-CnC"
+license=('MIT')
+depends=('bash' 'tmux')
+makedepends=('git')
+source=("git+$url.git")
+sha256sums=('SKIP')
+
+pkgver() {
+  cd Tmux-CnC
+  # The version is the last v* tag, plus .r<commits>.<hash> when there are commits after it.
+  git describe --long --tags --abbrev=7 --match 'v[0-9]*' |
+    sed -E 's/^v//; s/-([0-9]+)-g([0-9a-f]+)$/.r\1.\2/; s/\.r0\.[0-9a-f]+$//; s/-//g'
+}
+
+package() {
+  cd Tmux-CnC
+  install -Dm755 tmuxcnc.sh "$pkgdir/usr/bin/tmuxcnc"
+  install -Dm644 README.md "$pkgdir/usr/share/doc/$pkgname/README.md"
+  install -Dm644 LICENSE "$pkgdir/usr/share/licenses/$pkgname/LICENSE"
+}

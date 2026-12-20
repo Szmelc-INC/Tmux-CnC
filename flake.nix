@@ -12,7 +12,7 @@
       packages = forAllSystems (pkgs: rec {
         tmuxcnc = pkgs.stdenv.mkDerivation {
           pname = "tmuxcnc";
-          version = "0-unstable-${self.shortRev or self.dirtyShortRev or "dirty"}";
+          version = "0.1.0-unstable-${self.shortRev or self.dirtyShortRev or "dirty"}";
           src = ./.;
           dontBuild = true;
           installPhase = ''
